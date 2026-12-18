@@ -1,0 +1,152 @@
+<div class="container my-4">
+  <h2>Create a New Task</h2>
+  <hr />
+
+  <!-- Task Form -->
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" novalidate>
+    <!-- Demandeur -->
+    <div class="form-group mb-3">
+      <label for="demandeurT">Demandeur <span class="text-danger">*</span></label>
+      <select
+        class="form-control"
+        id="demandeurT"
+        formControlName="demandeurT"
+        [ngClass]="{
+          'is-invalid': taskForm.get('demandeurT')?.invalid && taskForm.get('demandeurT')?.touched
+        }"
+      >
+        <option value="">-- Select Demandeur --</option>
+        <option *ngFor="let demandeur of demandeurs" [value]="demandeur.code">
+          {{ demandeur.code }}
+        </option>
+      </select>
+      <div *ngIf="taskForm.get('demandeurT')?.invalid && taskForm.get('demandeurT')?.touched" class="invalid-feedback">
+        Demandeur is required.
+      </div>
+    </div>
+
+    <!-- Avion -->
+    <div class="form-group mb-3">
+      <label for="avionId">Avion <span class="text-danger">*</span></label>
+      <select
+        class="form-control"
+        id="avionId"
+        formControlName="avionId"
+        [ngClass]="{
+          'is-invalid': taskForm.get('avionId')?.invalid && taskForm.get('avionId')?.touched
+        }"
+      >
+        <option value="">-- Select Avion --</option>
+        <option *ngFor="let avion of avions" [value]="avion.idAvion">
+          {{ avion.immatriculation }}
+        </option>
+      </select>
+      <div *ngIf="taskForm.get('avionId')?.invalid && taskForm.get('avionId')?.touched" class="invalid-feedback">
+        Avion is required.
+      </div>
+    </div>
+
+    <!-- Equipement -->
+    <div class="form-group mb-3">
+      <label for="equipementT">Equipement <span class="text-danger">*</span></label>
+      <select
+        class="form-control"
+        id="equipementT"
+        formControlName="equipementT"
+        [ngClass]="{
+          'is-invalid': taskForm.get('equipementT')?.invalid && taskForm.get('equipementT')?.touched
+        }"
+      >
+        <option value="">-- Select Equipement --</option>
+        <option *ngFor="let equipement of equipements" [value]="equipement.equipementName">
+          {{ equipement.equipementName }}
+        </option>
+      </select>
+      <div *ngIf="taskForm.get('equipementT')?.invalid && taskForm.get('equipementT')?.touched" class="invalid-feedback">
+        Equipement is required.
+      </div>
+    </div>
+
+    <!-- Bon Comande -->
+    <div class="form-group mb-3">
+      <label for="bonComande">Bon Comande <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" id="bonComande" formControlName="bonComande" />
+      <div *ngIf="taskForm.get('bonComande')?.invalid && taskForm.get('bonComande')?.touched" class="invalid-feedback">
+        Bon Comande is required.
+      </div>
+    </div>
+
+    <!-- docRef -->
+    <div class="form-group mb-3">
+      <label for="docRef">Doc Reference</label>
+      <input type="text" class="form-control" id="docRef" formControlName="docRef" />
+    </div>
+
+    <!-- Objet -->
+    <div class="form-group mb-3">
+      <label for="objet">Objet <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" id="objet" formControlName="objet" />
+      <div *ngIf="taskForm.get('objet')?.invalid && taskForm.get('objet')?.touched" class="invalid-feedback">
+        Objet is required.
+      </div>
+    </div>
+
+    <!-- ATA -->
+    <div class="form-group mb-3">
+      <label for="ata">ATA</label>
+      <input type="text" class="form-control" id="ata" formControlName="ata" />
+    </div>
+
+    <!-- PN -->
+    <div class="form-group mb-3">
+      <label for="pn">Part Number (PN)</label>
+      <input type="text" class="form-control" id="pn" formControlName="pn" />
+    </div>
+
+    <!-- SN -->
+    <div class="form-group mb-3">
+      <label for="sn">Serial Number (SN)</label>
+      <input type="text" class="form-control" id="sn" formControlName="sn" />
+    </div>
+
+    <!-- Date Creation -->
+    <div class="form-group mb-3">
+      <label for="dateCreation">Date Creation</label>
+      <input type="date" class="form-control" id="dateCreation" formControlName="dateCreation" />
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary" [disabled]="taskForm.invalid">Create Task</button>
+  </form>
+
+  <hr />
+
+  <h3>Existing Tasks</h3>
+  <!-- Task Table -->
+  <table class="table table-bordered table-striped mt-3">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Objet</th>
+        <th>Demandeur</th>
+        <th>Avion ID</th>
+        <th>Equipement</th>
+        <th>Date Creation</th>
+        <th>Status</th>
+        <th>User</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let task of tasks">
+        <td>{{ task.idTask }}</td>
+        <td>{{ task.objet }}</td>
+        <td>{{ task.demandeurT }}</td>
+        <td>{{ task.avionId }}</td>  <!-- 🔥 Ensures Avion ID is displayed -->
+        <td>{{ task.equipementT }}</td>
+        <td>{{ task.dateCreation | date : 'yyyy-MM-dd' }}</td>
+        <td>{{ task.status }}</td>
+        <td>{{ task.user }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,36 @@
+<div class="container mt-4">
+  <h1 class="text-center">Manage Equipements</h1>
+  <form [formGroup]="equipementForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Equipement Name</mat-label>
+          <input matInput formControlName="equipementName" required />
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <button mat-raised-button color="primary" type="submit" class="w-100">Add Equipement</button>
+      </div>
+    </div>
+  </form>
+
+  <div *ngIf="equipements.length > 0" class="mt-4">
+    <h2>Equipement List</h2>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Equipement Name</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let equipement of equipements">
+          <td>{{ equipement.equipementName }}</td>
+          <td>
+            <button mat-button color="warn" (click)="confirmAndDeleteEquipement(equipement.idEquipement)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

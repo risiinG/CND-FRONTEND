@@ -1,0 +1,61 @@
+<div class="container my-4">
+  <h2>Create Execution Task</h2>
+  <hr />
+
+  <form [formGroup]="executionTaskForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-group mb-3">
+      <label for="taskId">Select Task <span class="text-danger">*</span></label>
+      <select class="form-control" id="taskId" formControlName="taskId">
+        <option value="">-- Select Task --</option>
+        <option *ngFor="let task of tasks" [value]="task.idTask">{{ task.bonComande }}</option>
+      </select>
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="methodeId">Select Methode <span class="text-danger">*</span></label>
+      <select class="form-control" id="methodeId" formControlName="methodeId">
+        <option value="">-- Select Methode --</option>
+        <option *ngFor="let methode of methodes" [value]="methode.idMethode">{{ methode.methodeName }}</option>
+      </select>
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="parametreId">Select Parametre <span class="text-danger">*</span></label>
+      <select class="form-control" id="parametreId" formControlName="parametreId">
+        <option value="">-- Select Parametre --</option>
+        <option *ngFor="let parametre of parametres" [value]="parametre.idParametre">{{ parametre.parametreName }}</option>
+      </select>
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="appareilId">Select Appareil <span class="text-danger">*</span></label>
+      <select class="form-control" id="appareilId" formControlName="appareilId">
+        <option value="">-- Select Appareil --</option>
+        <option *ngFor="let appareil of appareils" [value]="appareil.idAppareil">{{ appareil.appareilName }}</option>
+      </select>
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="executionTime">Execution Time <span class="text-danger">*</span></label>
+      <select class="form-control" id="executionTime" formControlName="executionTime">
+        <option *ngFor="let time of executionTimes" [value]="time">{{ time }}</option>
+      </select>
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="constatation">Constatation</label>
+      <input type="text" class="form-control" id="constatation" formControlName="constatation" />
+    </div>
+
+    <button type="submit">Next</button>
+    <div class="container">
+      <h2>Execution List</h2>
+    
+      <div class="container my-4">
+        <h2>Create Execution Task</h2>
+        <hr />
+      
+        <form [formGroup]="executionTaskForm" (ngSubmit)="onSubmit()" novalidate>
+          <!-- Existing Execution Task Form Fields -->
+      
+         

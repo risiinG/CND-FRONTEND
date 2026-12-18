@@ -1,54 +1,79 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#"><img src="src\assets\tuniair.png"></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <a class="navbar-brand" href="#">
+      <img src="src/assets/tunisair.png"  height="5">
+      CND Inspection System
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Home</a>
+          <a class="nav-link active" routerLink="/">🏠 Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#">Link</a>
+          <a class="nav-link" routerLink="/tasks">📝 Nouvelle Tâche</a>
         </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Parametres
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/workorder">🛠 Execution Work</a>
+        </li>
+
+        <!-- Global Parameters Dropdown -->
+        <li class="nav-item dropdown" *ngIf="profile">
+          <a class="nav-link dropdown-toggle" href="#" id="paramDropdown" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            ⚙️ Paramètres Globaux
           </a>
-          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <li><a class="dropdown-item" routerLink="/avions">Avion</a></li>
-            <li><a class="dropdown-item" href="#">Demandeur</a></li>
-            <!-- <li><hr class="dropdown-divider"></li> -->
-            <!-- <li><a class="dropdown-item" href="#">Something else here</a></li> -->
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="paramDropdown">
+            <li><a class="dropdown-item" routerLink="/manageapp">Manage Appareils</a></li>
+            <li><a class="dropdown-item" routerLink="/avions">✈️ Avion</a></li>
+            <li><a class="dropdown-item" routerLink="/equipements">🔧 Equipement</a></li>
+            <li><a class="dropdown-item" routerLink="/methodes">📘 Méthode</a></li>
+            <li><a class="dropdown-item" routerLink="/appareils">🛠 Appareil</a></li>
+            <li><a class="dropdown-item" routerLink="/parametres">⚙️ Paramètre</a></li>
+            <li><a class="dropdown-item" routerLink="/executions">⚙️ Execution LIST</a></li>
+            <li><a class="dropdown-item" routerLink="/planings">⚙️ Planing</a></li>
+            
           </ul>
         </li>
+
         <li class="nav-item">
-          <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+          <a class="nav-link disabled" tabindex="-1" aria-disabled="true">🚧 Maintenance</a>
         </li>
       </ul>
-      <form class="d-flex">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-        <button class="btn btn-outline-success" type="submit">Search</button>
-      </form>
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-          [USER NAME]
-        </a>
-        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-          <li><a class="dropdown-item" routerLink="/avions">Login</a></li>
-          <li><a class="dropdown-item" href="#">Logout</a></li>
-          <!-- <li><hr class="dropdown-divider"></li> -->
-          <!-- <li><a class="dropdown-item" href="#">Something else here</a></li> -->
-        </ul>
-      </li>
-    </ul>
 
-      
+      <ul class="navbar-nav">
+        <!-- User Profile Dropdown -->
+        <li class="nav-item dropdown" *ngIf="profile">
+          <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            <i class="fas fa-user-circle"></i> {{ profile.firstName }} {{ profile.lastName }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="#">📧 {{ profile.email }}</a></li>
+            <li><a class="dropdown-item" (click)="changePassword()">🔑 Change Password</a></li>
+            <li><a class="dropdown-item text-danger" (click)="handleLogout()">🚪 Logout</a></li>
+          </ul>
+        </li>
+
+        <!-- Login Button -->
+        <li class="nav-item" *ngIf="!profile">
+          <button class="btn btn-success" (click)="handleLogin()">Login</button>
+        </li>
+      </ul>
     </div>
   </div>
 </nav>
-<router-outlet>
 
-</router-outlet>
+<div class="container mt-4">
+  <router-outlet></router-outlet>
+</div>
+
+<footer class="footer text-center text-white bg-primary py-3">
+  <div>
+    &copy; 2024 Tunisair CND Inspection - All Rights Reserved
+  </div>
+</footer>

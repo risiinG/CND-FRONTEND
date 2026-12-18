@@ -1,0 +1,19 @@
+<div class="pv-container">
+    <h3>PV File Management</h3>
+    
+    <input type="file" (change)="onFileSelected($event)" />
+<button (click)="uploadFiles()">Upload PV</button>
+
+
+ 
+<div class="container">
+  <h2>PV Management</h2>
+
+  <div class="form-group">
+    <label for="executionId">Enter Execution ID:</label>
+    <input type="number" id="executionId" [(ngModel)]="executionId" class="form-control" />
+  </div>
+
+  <button class="btn btn-success mt-3" (click)="exportPDF()">Export Report as PDF</button>
+</div>
+  

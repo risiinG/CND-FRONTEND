@@ -1,0 +1,26 @@
+<div class="container mt-4">
+    <h1 class="text-center">Manage Parametres</h1>
+  
+    <form [formGroup]="parametreForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label>Parametre Name</mat-label>
+        <input matInput formControlName="parametreName" required />
+      </mat-form-field>
+      <button mat-raised-button color="primary" type="submit">Add Parametre</button>
+    </form>
+  
+    <h3 class="mt-4">Parametre List</h3>
+    <table class="table">
+      <tr>
+        <th>Parametre Name</th>
+        <th>Actions</th>
+      </tr>
+      <tr *ngFor="let parametre of parametres">
+        <td>{{ parametre.parametreName }}</td>
+        <td>
+          <button mat-button color="warn" (click)="deleteParametre(parametre.idParametre)">Delete</button>
+        </td>
+      </tr>
+    </table>
+  </div>
+  

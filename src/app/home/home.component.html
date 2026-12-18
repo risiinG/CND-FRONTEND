@@ -1,0 +1,28 @@
+<div class="container my-4">
+  <h2>Task Calendar</h2>
+  <hr />
+
+  <div>
+    <full-calendar [options]="calendarOptions"></full-calendar>
+  </div>
+
+  <div *ngIf="selectedTask" class="modal fade show d-block">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Task Details</h5>
+          <button type="button" class="close" (click)="selectedTask = null">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Bon de Commande:</strong> {{ selectedTask.bonComande }}</p>
+          <p><strong>Objet:</strong> {{ selectedTask.objet }}</p>
+          
+          <p><strong>Date:</strong> {{ selectedTask.dateCreation | date:'yyyy-MM-dd' }}</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-danger" (click)="selectedTask = null">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

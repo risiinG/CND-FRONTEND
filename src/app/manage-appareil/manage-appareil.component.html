@@ -1,0 +1,41 @@
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Link Appareil to Methode</h1>
+  
+    <!-- Appareil Dropdown -->
+    <div class="mb-3">
+      <label for="appareilSelect" class="form-label">Select Appareil:</label>
+      <select
+        id="appareilSelect"
+        class="form-control"
+        [(ngModel)]="selectedAppareilId"
+        name="selectedAppareilId"
+      >
+        <option value="">-- Choose an Appareil --</option>
+        <option *ngFor="let app of appareils" [value]="app.idAppareil">
+          {{ app.appareilName }}
+        </option>
+      </select>
+    </div>
+  
+    <!-- Methode Dropdown -->
+    <div class="mb-3">
+      <label for="methodeSelect" class="form-label">Select Methode:</label>
+      <select
+        id="methodeSelect"
+        class="form-control"
+        [(ngModel)]="selectedMethodeId"
+        name="selectedMethodeId"
+      >
+        <option value="">-- Choose a Methode --</option>
+        <option *ngFor="let m of methodes" [value]="m.idMethode">
+          {{ m.methodeName }}
+        </option>
+      </select>
+    </div>
+  
+    <!-- Link Button -->
+    <button class="btn btn-primary" (click)="linkAppareilToMethode()">
+      Link Appareil & Methode
+    </button>
+  </div>
+  

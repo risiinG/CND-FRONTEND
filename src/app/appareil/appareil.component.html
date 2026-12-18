@@ -1,0 +1,60 @@
+<div class="container mt-4">
+  <h1 class="text-center">Manage Appareils</h1>
+  <form [formGroup]="appareilForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Appareil Name</mat-label>
+          <input matInput formControlName="appareilName" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Part Number (PN)</mat-label>
+          <input matInput formControlName="appareilPN" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Serial Number (SN)</mat-label>
+          <input matInput formControlName="appareilSN" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label>Validity Date</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="dateValidity" required />
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <button mat-raised-button color="primary" type="submit" class="w-100">Add Appareil</button>
+      </div>
+    </div>
+  </form>
+
+  <div *ngIf="appareils.length > 0" class="mt-4">
+    <h2>Appareil List</h2>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Appareil Name</th>
+          <th>PN</th>
+          <th>SN</th>
+          <th>Validity Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let appareil of appareils">
+          <td>{{ appareil.appareilName }}</td>
+          <td>{{ appareil.appareilPN }}</td>
+          <td>{{ appareil.appareilSN }}</td>
+          <td>{{ appareil.dateValidity | date }}</td>
+          <td>
+            <button mat-button color="warn" (click)="confirmAndDeleteAppareil(appareil.idAppareil)">Delete</button>
+            <button mat-button color="primary" (click)="confirmAndUpdateValidityDate(appareil.idAppareil)">Update Validity</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

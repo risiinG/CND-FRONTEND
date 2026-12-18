@@ -1,0 +1,36 @@
+<div class="container">
+  <h1>Executions</h1>
+  
+  <!-- Search input -->
+  <div class="mb-3">
+    <input type="text" [(ngModel)]="searchTerm" placeholder="Enter docRef or bonCommande" class="form-control" />
+    <button class="btn btn-primary mt-2" (click)="searchExecutions()">Search</button>
+  </div>
+  
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>Select</th>
+        <th>ID Work Order</th>
+        <th>Bon Commande</th>
+        <th>Document Reference</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let execution of executions" [class.selected]="execution.idWorkOrder === selectedExecutionId">
+        <td>
+          <input type="radio" 
+          name="executionSelect" 
+          [value]="execution.idWorkOrder" 
+          (change)="selectExecution(execution.idWorkOrder!)" />
+        </td>
+        <td>{{ execution.idWorkOrder }}</td>
+        <td>{{ execution.task?.bonComande || 'N/A' }}</td>
+        <td>{{ execution.task?.docRef || 'N/A' }}</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <button class="btn btn-primary" (click)="exportPDF()">Export Report as PDF</button>
+</div>
+
